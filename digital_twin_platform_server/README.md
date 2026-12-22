@@ -19,7 +19,6 @@ This DTPlatform (`digital_twin_platform_server`) includes 5 modules:
 
 
 ### Installation and Initial Setup
-Follow:  `../manual_jp/デジタルツインプラットフォームの開発_マニュアル(デジタルツインサーバー)_v1.0.xlsx` <br>
 Mainly, you need to install:
 1. nginx for webserver
 2. MongoDB and MongoDB Compass as a database 
