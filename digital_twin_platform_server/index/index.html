@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>Digital Twin Platform</title>
+    <script src="js/tailwind.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        .control-panel {
+            background-color: #b7c8e7;
+            padding: 1.0rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        input,
+        select {
+            background-color: #ffffff;
+            border: 1px solid #6b7280;
+            color: #000000;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.375rem;
+        }
+
+        button {
+            background-color: #4a5568;
+            border: 1px solid #6b7280;
+            color: #e2e8f0;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.375rem;
+        }
+
+        input[type=datetime-local] {
+            width: 230px;
+        }
+
+        input[type=text] {
+            width: 100px;
+        }
+
+        .lbl_font_size {
+            font-size: 10pt;
+        }
+
+        #length_scale_space,
+        #length_scale_time {
+            width: 50px;
+        }
+
+        button:hover {
+            background-color: #042341;
+        }
+
+        button:disabled {
+            background-color: #4a5568;
+            cursor: not-allowed;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        input[type=range]:focus {
+            outline: none;
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8.4px;
+            cursor: pointer;
+            background: #4a5568;
+            border-radius: 5px;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #4299e1;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -6px;
+        }
+
+        .editor-mode-active {
+            border: 2px solid #f56565 !important;
+        }
+
+        #selection-box {
+            position: absolute;
+            border: 2px dashed #63b3ed;
+            background-color: rgba(99, 179, 237, 0.2);
+            pointer-events: none;
+        }
+
+        #data_reception,
+        #socket_conn {
+            background-color: #f56565;
+            color: #000000;
+        }
+    </style>
+</head>
+
+<body class="flex h-screen">
+
+    <!-- 3D表示側 -->
+    <div id="canvas-container" class="flex-grow relative">
+        <canvas id="webglCanvas"></canvas>
+        <div id="selection-box" class="hidden"></div>
+    </div>
+
+    <!-- 設定側 -->
+    <div class="control-panel w-96 flex flex-col space-y-4 overflow-y-auto text-black">
+        <h2 class="text-2xl font-bold text-center">Digital Twin Platform</h2>
+        <p id="modelLoadingStatus" class="text-sm mt-2 hidden">Loading Model...</p>
+
+        <!-- データ受信 -->
+        <div class="mt-4 p-2 bg-blue-50 rounded-lg border border-blue-100">
+            <h3 class="text-lg font-semibold mb-2">1. データ受信</h3>
+            <div class="flex items-center space-x-2 mt-2">
+                <button id="start_receive"
+                    class="flex-grow bg-white border border-gray-300 rounded px-2 py-1 hover:bg-gray-50">受信開始</button>
+                <button id="stop_receive"
+                    class="flex-grow bg-white border border-gray-300 rounded px-2 py-1 hover:bg-gray-50">受信停止</button>
+            </div>
+            <div id="data_reception" class="mt-2 text-center font-medium">停止中</div>
+        </div>
+
+        <!-- パラメータ -->
+        <div class="mt-4 p-2 bg-blue-50 rounded-lg border border-blue-100">
+            <div class="flex items-center space-x-2">
+                <h3 class="text-lg font-semibold flex-grow mb-2">2. パラメータ</h3>
+                <button id="parameter" 
+                    class="flex-grow bg-white border border-gray-300 rounded px-2 py-1 hover:bg-gray-50 mb-2">設定</button>
+            </div>
+            <div class="mb-2">
+                <label for="calc_method" class="pr-8">計算手法</label>
+                <select name="calc_method" id="calc_method">
+                    <option value="manual_mode" selected>手動モード</option>
+                    <option value="auto_mode">自動モード</option>
+                </select>
+            </div>
+            <div class="mb-2">
+                <label for="measurement" class="pr-8">測定項目</label>
+                <select name="measurement" id="measurement">
+                    <option value="RSSI" selected>RSSI</option>
+                    <option value="RSRP">RSRP</option>
+                    <option value="RSRQ">RSRQ</option>
+                    <option value="SNR">SNR</option>
+                </select>
+            </div>
+            <div class="mb-2">
+                <label for="voxel_size" class="pr-4">voxel size</label>
+                <input type="text" id="voxel_size" class="ml-0.5">
+                <label for="cubic_meter">m<sup>3</sup></label>
+            </div>
+            <div class="mb-2">
+                <label for="datetime-local-seconds" class="lbl_font_size pr-4">補間開始時刻</label>
+                <input type="datetime-local" id="voxel_start_time" name="voxel_start_time" step="1">
+                <button id="now_set" 
+                    class="flex-grow bg-white border border-gray-300 rounded px-2 py-1 hover:bg-gray-50 mb-2 lbl_font_size">現在時刻</button>
+            </div>
+            <div class="mb-2">
+                <label for="voxel_cycle" class="pr-8">補間周期</label>
+                <input type="text" id="voxel_cycle">
+                <label for="second">秒</label>
+            </div>
+            <div class="mb-2">
+                <label class="voxel_area_size">補間エリアサイズ(x0,y0,x1,y1)</label>
+                <div class="grid grid-cols-4 gap-2 mt-1">
+                    <input type="number" id="x0" value="0" step="1">
+                    <input type="number" id="y0" value="0" step="1">
+                    <input type="number" id="x1" value="5" step="1">
+                    <input type="number" id="y1" value="10" step="1">
+                </div>
+            </div>
+            <div class="mb-2">
+                <label for="length_scale_space">length scale space</label>
+                <input type="text" id="length_scale_space" class="bg-white text-black w-20">
+                <label for="second">metre</label>
+            </div>
+            <div class="mb-2">
+                <label for="length_scale_time" class="pr-2.5">length scale time</label>
+                <input type="text" id="length_scale_time" class="bg-white text-black w-20">
+                <label for="second">second</label>
+            </div>
+            <div class="mb-2">
+                <label for="sigma">sigma</label>
+                <input type="text" id="sigma" class="bg-white text-black">
+            </div>
+            <div>
+                <label for="alpha" class="pr-1">alpha</label>
+                <input type="text" id="alpha" class="bg-white text-black">
+            </div>
+        </div>
+
+        <!-- 目的地座標 -->
+        <div class="mt-4 p-2 bg-blue-50 rounded-lg border border-blue-100">
+            <h3 class="text-lg font-semibold mb-2">3. 目的地座標</h3>
+            <div>
+                <div>
+                    <label for="target_x" class="w-20">x</label>
+                    <input type="text" id="target_x" class="w-20" value="0" readonly>
+                    <label for="target_y" class="w-20">y</label>
+                    <input type="text" id="target_y" class="w-20" value="0" readonly>
+                </div>
+            </div>
+        </div>
+
+        <!-- データ表示 -->
+        <div class="mt-4 p-2 bg-blue-50 rounded-lg border border-blue-100">
+            <h3 class="text-lg font-semibold mb-2">4. データ表示</h3>
+            <div>
+                <div class="mb-2">
+                    <input type="radio" id="latest" name="period" value="latest" checked />
+                    <label for="latest">最新</label>
+                    <input type="radio" id="past" name="period" value="past" />
+                    <label for="past">過去</label>
+                </div>
+                <div class="mb-2">
+                    <label for="datetime-local-seconds">開始日時</label>
+                    <input type="datetime-local" id="start_datetime" name="start_datetime" step="1">
+                </div>
+                <div class="mb-2">
+                    <label for="datetime-local-seconds">終了日時</label>
+                    <input type="datetime-local" id="end_datetime" name="end_datetime" step="1">
+                </div>
+                <div class="flex items-center space-x-2 mt-2">
+                    <button id="startBtn" class="flex-grow">Start</button>
+                    <button id="endBtn" class="flex-grow">end</button>
+                </div>
+            </div>
+            <div class="mt-3">
+                <label for="currentTime" class="block mb-1">Current Time: <span id="currentTime"
+                        class="font-mono">N/A</span></label>
+            </div>
+            <div id="socket_conn">ステータス: 切断済み</div>
+        </div>
+
+        <!-- ダウンロード -->
+        <div class="mt-4 p-2 bg-blue-50 rounded-lg border border-blue-100">
+            <h3 class="text-lg font-semibold mb-2">5. ダウンロード</h3>
+            <div class="mb-2">
+                <label for="data_category" class="pr-4">データ</label>
+                <select name="data_category" id="data_category" class="text-black">
+                    <option value="raw_data" selected>生データ</option>
+                    <option value="voxel_data">補間voxelデータ</option>
+                    <option value="destination_data">目的地データ</option>
+                </select>
+            </div>
+            <div class="mb-2">
+                <label for="datetime-local-seconds">開始日時</label>
+                <input type="datetime-local" id="start_dl_datetime" name="start_dl_datetime" step="1">
+            </div>
+            <div class="mb-2">
+                <label for="datetime-local-seconds">終了日時</label>
+                <input type="datetime-local" id="end_dl_datetime" name="end_dl_datetime" step="1">
+            </div>
+            <div class="flex items-center space-x-2 mt-2">
+                <button id="download" class="flex-grow">Download</button>
+            </div>
+        </div>
+
+        <!--  Display Settings -->
+        <div class="mt-4 p-2 bg-blue-50 rounded-lg border border-blue-100">
+            <h3 class="text-lg font-semibold mb-2">6. Display Settings</h3>
+            <div>
+                <label for="plateSize">Plate Size: <span id="plateSizeLabel">0.9</span></label>
+                <input type="range" id="plateSize" min="0.1" max="5" step="0.1" value="0.9" class="w-full">
+            </div>
+        </div>
+
+        <!-- Position Offset(X, Y, Z) -->
+        <div class="mt-4 p-2 bg-blue-50 rounded-lg border border-blue-100">
+            <h3 class="text-lg font-semibold mb-2">7. Position Offset (X, Y, Z):</h3>
+            <div>
+                <div class="grid grid-cols-3 gap-2 mt-1">
+                    <input type="number" id="offsetX" value="0.5" step="1" class="w-full">
+                    <input type="number" id="offsetY" value="14" step="1" class="w-full">
+                    <input type="number" id="offsetZ" value="0" step="1" class="w-full">
+                </div>
+                <button id="applyOffsetBtn" class="w-full mt-2">Apply Offset</button>
+            </div>
+        </div>
+
+        <!-- Editor Mode -->
+        <div class="mt-4 p-2 bg-blue-50 rounded-lg border border-blue-100">
+            <h3 class="text-lg font-semibold mb-2">8. Editor Mode</h3>
+            <div>
+                <button id="editorModeBtn" class="w-full">Editor Mode: Off</button>
+                <div class="flex items-center space-x-2 mt-2">
+                    <button id="saveHiddenBtn" class="flex-grow">Save Hidden</button>
+                    <button id="loadHiddenBtn" class="flex-grow">Load Hidden</button>
+                </div>
+                <input type="file" id="hiddenPlatesInput" class="hidden" accept=".json">
+                <!-- <p class="text-sm text-gray-400 mt-2">Hidden Plates: <span id="hiddenPlatesCount">0</span></p> -->
+                <p class="text-sm mt-2">Hidden Plates: <span id="hiddenPlatesCount">0</span></p>
+            </div>
+        </div>
+
+        <!-- Camera View -->
+        <div class="mt-4 p-2 bg-blue-50 rounded-lg border border-blue-100">
+            <h3 class="text-lg font-semibold mb-2">9. Camera View</h3>
+            <div>
+                <div class="flex items-center space-x-2 mt-2">
+                    <button id="saveCameraBtn" class="flex-grow">Save View</button>
+                    <button id="loadCameraBtn" class="flex-grow">Load View</button>
+                </div>
+                <input type="file" id="cameraStateInput" class="hidden" accept=".json">
+            </div>
+        </div>
+
+        <!-- MAPのファイル選択 Load Environment Model -->
+        <!-- <div class="p-2 bg-gray-100 rounded-lg border border-gray-200">
+            <div>
+                <label for="modelInput" class="pt-4 block mb-2 font-semibold">Load Environment Model (GLB/GLTF)</label>
+                <input type="file" id="modelInput" accept=".glb,.gltf" class="w-full">
+                <p id="modelLoadingStatus" class="text-sm text-blue-400 mt-2 hidden">Loading Model...</p>
+            </div>
+        </div> -->
+
+        <!-- Robotのファイル選択 Load Robot Model -->
+        <!-- <div class="p-2 bg-gray-100 rounded-lg border border-gray-200">
+            <div>
+                <label for="robotModelInput" class="block mb-2 font-semibold">Load Robot Model (GLB)</label>
+                <input type="file" id="robotModelInput" accept=".glb" class="w-full">
+                <p id="robotModelLoadingStatus" class="text-sm text-blue-400 mt-2 hidden">Loading Robot...</p>
+            </div>
+        </div> -->
+    </div>
+
+    <!-- three.js 設定-->
+    <script src="js/three.min.js"></script>
+    <script src="js/OrbitControls.js"></script>
+    <script src="js/GLTFLoader.js"></script>
+    <script src="js/DRACOLoader.js"></script>
+
+    <script>
+        // --- Global Three.js and State Variables ---
+        let scene, camera, renderer, controls, raycaster, mouse;
+        let offsetGroup, platesGroup, currentModel, robotModel;
+        let directionArrow;
+        let fullPredictionData = [];
+        let uniqueTimestamps = [];
+        let currentTimestampIndex = 0;
+        let isAutomating = false;
+        let automationTimer;
+        let isEditorMode = false;
+        let hiddenPlates = new Set();
+        let isDragging = false;
+        let startPoint = new THREE.Vector2();
+        let selectionBox;
+
+        // --- DOM Elements ---
+        const jsonFileInput = document.getElementById('jsonInput');
+
+        const plateSizeSlider = document.getElementById('plateSize');
+        const applyOffsetBtn = document.getElementById('applyOffsetBtn');
+        const editorModeBtn = document.getElementById('editorModeBtn');
+        const saveHiddenBtn = document.getElementById('saveHiddenBtn');
+        const loadHiddenBtn = document.getElementById('loadHiddenBtn');
+        const hiddenPlatesInput = document.getElementById('hiddenPlatesInput');
+        const canvas = document.getElementById('webglCanvas');
+        // --- START: Added Code ---
+        const saveCameraBtn = document.getElementById('saveCameraBtn');
+        const loadCameraBtn = document.getElementById('loadCameraBtn');
+        const cameraStateInput = document.getElementById('cameraStateInput');
+        // --- END: Added Code ---
+
+        // --- Initialization ---
+        function init() {
+            const container = document.getElementById('canvas-container');
+            selectionBox = document.getElementById('selection-box');
+
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x1a202c);
+
+            camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.set(15, 15, 30);
+
+            renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambientLight);
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(5, 10, 7.5);
+            scene.add(directionalLight);
+
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.addEventListener('change', renderScene);
+
+            offsetGroup = new THREE.Group();
+            scene.add(offsetGroup);
+            platesGroup = new THREE.Group();
+            offsetGroup.add(platesGroup);
+
+            applyPositionOffset();
+
+            raycaster = new THREE.Raycaster();
+            mouse = new THREE.Vector2();
+
+            window.addEventListener('resize', onWindowResize);
+            onWindowResize();
+
+
+            plateSizeSlider.addEventListener('input', () => updatePlateAppearance());
+            applyOffsetBtn.addEventListener('click', applyPositionOffset);
+            editorModeBtn.addEventListener('click', toggleEditorMode);
+            saveHiddenBtn.addEventListener('click', saveHiddenPlates);
+            loadHiddenBtn.addEventListener('click', () => hiddenPlatesInput.click());
+            hiddenPlatesInput.addEventListener('change', handleHiddenFileSelect);
+
+            // --- START: Added Code ---
+            saveCameraBtn.addEventListener('click', saveCameraState);
+            loadCameraBtn.addEventListener('click', () => cameraStateInput.click());
+            cameraStateInput.addEventListener('change', handleCameraFileSelect);
+            // --- END: Added Code ---
+
+            canvas.addEventListener('mousedown', onMouseDown);
+            canvas.addEventListener('mousemove', onMouseMove);
+            window.addEventListener('mouseup', onMouseUp);
+            animate();
+
+            // MAPのファイル選択
+            // const modelFileInput = document.getElementById('modelInput');
+            // Robotのファイル選択
+            // const robotModelFileInput = document.getElementById('robotModelInput');
+
+            // MAPのファイル選択
+            // modelFileInput.addEventListener('change', handleModelFileSelect);
+            // Robotのファイル選択
+            // robotModelFileInput.addEventListener('change', handleRobotModelFileSelect);
+
+            // MAPとRobotのロード
+            // ※処理が重い場合は、コメントアウトして、以前の処理のコメントを外すなどで対応する
+            loadModelFromPath('./glb/7fcolorx90.glb');
+            loadRobotFromPath('./glb/robot.glb');
+        }
+
+        // --- Add Code ---
+        let socket;
+        let setStartTime = '';
+        let setEndTime = '';
+
+        start_receive = document.getElementById('start_receive');
+        stop_receive = document.getElementById('stop_receive');
+        startBtn = document.getElementById('startBtn');
+        endBtn = document.getElementById('endBtn');
+        socket_conn = document.getElementById('socket_conn');
+        form = document.getElementById('displayForm');
+        download = document.getElementById('download')
+        parameter = document.getElementById('parameter')
+        nowSet = document.getElementById('now_set')
+        target_x = document.getElementById('target_x');
+        target_y = document.getElementById('target_y');
+        data_reception = document.getElementById('data_reception');
+
+        startBtn.addEventListener('click', executeDisplayAction);
+        endBtn.addEventListener('click', stop_display);
+        start_receive.addEventListener('click', startReception);
+        stop_receive.addEventListener('click', stopReception);
+        download.addEventListener('click', downloadCsv);
+        parameter.addEventListener('click', setParameter);
+        nowSet.addEventListener('click', setNowTime);
+        // ------------- 
+
+        // --- Main Logic ---
+        // MAPのファイル選択 Load Environment Model
+        // function handleModelFileSelect(event) {
+        //     const file = event.target.files[0];
+        //     if (!file) return;
+
+        //     document.getElementById('modelLoadingStatus').classList.remove('hidden');
+        //     const reader = new FileReader();
+        //     reader.onload = (e) => {
+        //         const loader = new THREE.GLTFLoader();
+        //         loader.parse(e.target.result, '', (gltf) => {
+        //             if (currentModel) {
+        //                 scene.remove(currentModel);
+        //             }
+        //             currentModel = gltf.scene;
+        //             scene.add(currentModel);
+        //             adjustCameraToFitContent();
+        //             document.getElementById('modelLoadingStatus').classList.add('hidden');
+        //         }, (error) => {
+        //             console.error('Error loading model:', error);
+        //             document.getElementById('modelLoadingStatus').textContent = 'Error loading model.';
+        //         });
+        //     };
+        //     reader.readAsArrayBuffer(file);
+        // }
+
+        // Robotのファイル選択 Load Robot Model
+        // function handleRobotModelFileSelect(event) {
+        //     const file = event.target.files[0];
+        //     if (!file) return;
+
+        //     document.getElementById('robotModelLoadingStatus').classList.remove('hidden');
+        //     const reader = new FileReader();
+        //     reader.onload = (e) => {
+        //         const loader = new THREE.GLTFLoader();
+        //         loader.parse(e.target.result, '', (gltf) => {
+        //             if (robotModel) {
+        //                 offsetGroup.remove(robotModel);
+        //             }
+        //             robotModel = gltf.scene;
+
+        //             robotModel.rotation.x = Math.PI / 2;
+        //             robotModel.scale.set(2.5, 2.5, 2.5);
+
+        //             offsetGroup.add(robotModel);
+
+        //             updateVisualization(currentTimestampIndex);
+        //             document.getElementById('robotModelLoadingStatus').classList.add('hidden');
+        //         }, (error) => {
+        //             console.error('Error loading robot model:', error);
+        //             document.getElementById('robotModelLoadingStatus').textContent = 'Error loading robot model.';
+        //         });
+        //     };
+        //     reader.readAsArrayBuffer(file);
+        // }
+
+        // MAPのロード Load Environment Model(Server)
+        function loadModelFromPath(modelPath) {
+            const statusElement = document.getElementById('modelLoadingStatus');
+            if (statusElement) {
+                statusElement.classList.remove('hidden');
+                statusElement.textContent = 'Loading...';
+            }
+            const loader = new THREE.GLTFLoader();
+            const dracoLoader = new THREE.DRACOLoader();
+            dracoLoader.setDecoderPath(modelPath);
+            loader.setDRACOLoader(dracoLoader);
+            loader.load(
+                modelPath,
+                (gltf) => {
+                    if (currentModel) {
+                        scene.remove(currentModel);
+                    }
+                    currentModel = gltf.scene;
+                    scene.add(currentModel);
+                    adjustCameraToFitContent();
+                    if (statusElement) {
+                        statusElement.classList.add('hidden');
+                    }
+                },
+                (xhr) => {
+                    console.log((xhr.loaded / xhr.total * 100) + '% loaded');
+                },
+                (error) => {
+                    console.error('Error loading model:', error);
+                    if (statusElement) {
+                        statusElement.textContent = 'Error loading model.';
+                    }
+                }
+            );
+        }
+
+        // Robotのロード Load Robot Model(server)
+        function loadRobotFromPath(modelPath) {
+            // const statusElement = document.getElementById('robotModelLoadingStatus');
+            // if (statusElement) {
+            // statusElement.classList.remove('hidden');
+            // statusElement.textContent = 'Loading...';
+            // }
+            const loader = new THREE.GLTFLoader();
+            const dracoLoader = new THREE.DRACOLoader();
+            dracoLoader.setDecoderPath(modelPath);
+            loader.setDRACOLoader(dracoLoader);
+            loader.load(
+                modelPath,
+                (gltf) => {
+                    if (robotModel) {
+                        // scene.remove(robotModel);
+                        offsetGroup.remove(robotModel);
+                    }
+                    robotModel = gltf.scene;
+
+                    robotModel.rotation.x = Math.PI / 2;
+                    robotModel.scale.set(2.5, 2.5, 2.5);
+
+                    // scene.add(robotModel);
+                    offsetGroup.add(robotModel);
+
+                    updateVisualization(currentTimestampIndex);
+                    // if (statusElement) {
+                    // statusElement.classList.add('hidden');
+                    // }
+                },
+                (xhr) => {
+                    console.log((xhr.loaded / xhr.total * 100) + '% loaded');
+                },
+                (error) => {
+                    console.error('Error loading robot model:', error);
+                    // if (statusElement) {
+                    // statusElement.textContent = 'rror loading robot model.';
+                    // }
+                }
+            );
+        }
+
+
+        // Robotの描写
+        function updateVisualization(timestampIndex) {
+            currentTimestampIndex = timestampIndex;
+            const currentTime = uniqueTimestamps[currentTimestampIndex];
+
+            if (currentTime) {
+                currentData = fullPredictionData.target_data.filter(d => d.timestamp === currentTime);
+            } else {
+                currentData = [];
+            }
+            document.getElementById('currentTime').textContent = currentTime;
+
+            // Robot位置
+            if (robotModel) {
+                const robotDataPoint = currentData.find(p => p.hasOwnProperty('current_robot_x'));
+
+                if (robotDataPoint) {
+                    const robotZ = 0.5;
+                    robotModel.position.set(robotDataPoint.current_robot_x, robotDataPoint.current_robot_y, robotZ);
+                    robotModel.visible = true;
+                } else {
+                    robotModel.visible = false;
+                }
+            }
+
+            // --- START: MODIFIED/ADDED CODE FOR ARROW ---
+            // Remove the previous arrow if it exists
+            // 前の矢印削除
+            if (directionArrow) {
+                offsetGroup.remove(directionArrow);
+            }
+
+            // Find data with both current and future robot positions
+            const arrowDataPoint = currentData.find(p => p.hasOwnProperty('current_robot_x') && p.hasOwnProperty('future_robot_x'));
+
+            if (arrowDataPoint) {
+                const origin = new THREE.Vector3(arrowDataPoint.current_robot_x, arrowDataPoint.current_robot_y, 1.0); // Z=1.0 to be above robot
+                const destination = new THREE.Vector3(arrowDataPoint.future_robot_x, arrowDataPoint.future_robot_y, 1.0);
+
+                // Only draw the arrow if the start and end points are different
+                if (origin.distanceTo(destination) > 0.01) {
+                    const direction = new THREE.Vector3().subVectors(destination, origin).normalize();
+                    const length = parseFloat(plateSizeSlider.value) * 2;
+                    const color = 0x0000ff; // Blue
+
+                    // The last two numbers define the size of the arrowhead
+                    directionArrow = new THREE.ArrowHelper(direction, origin, length, color, length * 0.4, length * 0.3);
+
+                    // A hacky way to make the arrow line thicker (may not work on all systems)
+                    // For a truly thick line, a custom mesh (cylinder) would be needed.
+                    if (directionArrow.line) directionArrow.line.material.linewidth = 5;
+
+                    offsetGroup.add(directionArrow);
+                }
+            }
+            // --- END: MODIFIED/ADDED CODE FOR ARROW ---
+
+            while (platesGroup.children.length > 0) {
+                const child = platesGroup.children[0];
+                platesGroup.remove(child);
+                if (child.geometry) child.geometry.dispose();
+                if (child.material) child.material.dispose();
+            }
+
+            if (currentData.length === 0) return;
+
+            const plateSize = parseFloat(plateSizeSlider.value);
+
+            current_robot_x = currentData[0].current_robot_x
+            current_robot_y = currentData[0].current_robot_y
+            future_robot_x = currentData[0].future_robot_x
+            future_robot_y = currentData[0].future_robot_y
+            currentVoxelData = fullPredictionData.voxel_data
+
+            // 目的地座標表示
+            target_x.value = future_robot_x
+            target_y.value = future_robot_y
+
+            currentVoxelData.forEach(point => {
+
+                const plateId = `${point.x},${point.y},${point.z}`;
+
+                if (!hiddenPlates.has(plateId)) {
+                    const plateOpacity = (point.predicted_sigma && point.predicted_sigma > 0)
+                        ? Math.max(0, Math.min(1, 1.0 / point.predicted_sigma))
+                        : 1.0;
+                    let plateHeight = 0.1;
+
+                    if (Number.isFinite(current_robot_x) && Number.isFinite(current_robot_y) &&
+                        point.x === current_robot_x && point.y === current_robot_y) {
+                        plateHeight = 1.0;
+                    }
+
+                    if (Number.isFinite(future_robot_x) && Number.isFinite(future_robot_y) &&
+                        point.x === future_robot_x && point.y === future_robot_y) {
+                        plateHeight = 0.5;
+                    }
+
+                    const plateGeometry = new THREE.BoxGeometry(plateSize, plateSize, plateHeight);
+                    const color = getColorForRssi(point.predicted_rssi);
+                    const material = new THREE.MeshPhongMaterial({ color, transparent: true, opacity: plateOpacity });
+                    const plate = new THREE.Mesh(plateGeometry, material);
+                    plate.position.set(point.x, point.y, point.z);
+                    plate.userData.id = plateId;
+                    platesGroup.add(plate);
+                }
+            });
+
+            if (isEditorMode) {
+                setEditorModeVisualStyle(true);
+            }
+        }
+
+        function updatePlateAppearance() {
+            const plateSize = parseFloat(plateSizeSlider.value);
+            document.getElementById('plateSizeLabel').textContent = plateSize.toFixed(1);
+            updateVisualization(currentTimestampIndex);
+        }
+
+        function applyPositionOffset() {
+            const x = parseFloat(document.getElementById('offsetX').value) || 0;
+            const y = parseFloat(document.getElementById('offsetY').value) || 0;
+            const z = parseFloat(document.getElementById('offsetZ').value) || 0;
+            offsetGroup.position.set(x, y, z);
+        }
+
+        // Automationの実行/停止時
+        function toggleAutomation() {
+            isAutomating = !isAutomating;
+            if (isAutomating) {
+                automationTimer = setInterval(automationStep, 1000);
+            } else {
+                clearInterval(automationTimer);
+            }
+        }
+
+        // Automationをタイムスタンプごとに実行
+        function automationStep() {
+            let nextIndex = currentTimestampIndex + 1;
+            if (nextIndex >= uniqueTimestamps.length) {
+                toggleAutomation();
+                return;
+            }
+            updateVisualization(nextIndex);
+        }
+
+        function restartVisualization() {
+            if (isAutomating) toggleAutomation();
+            updateVisualization(0);
+        }
+
+        function adjustCameraToFitContent() {
+            const box = new THREE.Box3();
+            if (currentModel) {
+                box.setFromObject(currentModel);
+            }
+            if (offsetGroup.children.length > 0) {
+                box.expandByObject(offsetGroup);
+            }
+
+            if (box.isEmpty()) return;
+
+            const center = box.getCenter(new THREE.Vector3());
+            const size = box.getSize(new THREE.Vector3());
+            const maxDim = Math.max(size.x, size.y, size.z);
+            const fov = camera.fov * (Math.PI / 180);
+            let cameraZ = Math.abs(maxDim / 2 / Math.tan(fov / 2));
+            cameraZ *= 1.5;
+
+            camera.position.copy(center);
+            camera.position.z += cameraZ;
+            controls.target.copy(center);
+            controls.update();
+        }
+
+        // --- Editor Mode Functions ---
+        function toggleEditorMode() {
+            isEditorMode = !isEditorMode;
+            controls.enabled = !isEditorMode;
+
+            if (isEditorMode) {
+                editorModeBtn.textContent = "Editor Mode: On";
+                editorModeBtn.classList.add("editor-mode-active");
+                setEditorModeVisualStyle(true);
+            } else {
+                editorModeBtn.textContent = "Editor Mode: Off";
+                editorModeBtn.classList.remove("editor-mode-active");
+                updateVisualization(currentTimestampIndex);
+            }
+        }
+
+        function setEditorModeVisualStyle(isEditing) {
+            platesGroup.children.forEach(plate => {
+                if (isEditing) {
+                    plate.material.opacity = 0.5;
+                }
+            });
+        }
+
+        function onMouseDown(event) {
+            if (!isEditorMode) return;
+            isDragging = true;
+            const rect = renderer.domElement.getBoundingClientRect();
+            startPoint.x = event.clientX - rect.left;
+            startPoint.y = event.clientY - rect.top;
+
+            selectionBox.style.left = `${startPoint.x}px`;
+            selectionBox.style.top = `${startPoint.y}px`;
+            selectionBox.style.width = '0px';
+            selectionBox.style.height = '0px';
+            selectionBox.classList.remove('hidden');
+        }
+
+        function onMouseMove(event) {
+            if (!isDragging || !isEditorMode) return;
+            const rect = renderer.domElement.getBoundingClientRect();
+            const currentX = event.clientX - rect.left;
+            const currentY = event.clientY - rect.top;
+
+            const width = Math.abs(currentX - startPoint.x);
+            const height = Math.abs(currentY - startPoint.y);
+            const left = Math.min(currentX, startPoint.x);
+            const top = Math.min(currentY, startPoint.y);
+
+            selectionBox.style.width = `${width}px`;
+            selectionBox.style.height = `${height}px`;
+            selectionBox.style.left = `${left}px`;
+            selectionBox.style.top = `${top}px`;
+        }
+
+        function onMouseUp(event) {
+            if (!isEditorMode) return;
+
+            if (isDragging) {
+                const rect = renderer.domElement.getBoundingClientRect();
+                const endPoint = new THREE.Vector2(event.clientX - rect.left, event.clientY - rect.top);
+                const dragDistance = startPoint.distanceTo(endPoint);
+
+                if (dragDistance < 5) {
+                    handleSingleClick(event);
+                } else {
+                    handleDragSelect();
+                }
+            }
+            isDragging = false;
+            selectionBox.classList.add('hidden');
+        }
+
+        function handleSingleClick(event) {
+            const rect = renderer.domElement.getBoundingClientRect();
+            mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+            mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObjects(platesGroup.children);
+
+            if (intersects.length > 0) {
+                togglePlateVisibility(intersects[0].object);
+            }
+        }
+
+        function handleDragSelect() {
+            const boxRect = selectionBox.getBoundingClientRect();
+            const canvasRect = renderer.domElement.getBoundingClientRect();
+
+            platesGroup.children.forEach(plate => {
+                const platePosition = new THREE.Vector3().setFromMatrixPosition(plate.matrixWorld);
+                const screenPos = platePosition.project(camera);
+
+                const x = (screenPos.x * 0.5 + 0.5) * canvasRect.width;
+                const y = (-screenPos.y * 0.5 + 0.5) * canvasRect.height;
+
+                if (x >= boxRect.left && x <= boxRect.right && y >= boxRect.top && y <= boxRect.bottom) {
+                    togglePlateVisibility(plate);
+                }
+            });
+        }
+
+        function togglePlateVisibility(plate) {
+            const plateId = plate.userData.id;
+            if (hiddenPlates.has(plateId)) {
+                hiddenPlates.delete(plateId);
+
+                const originalDataPoint = fullPredictionData.voxel_data.find(p => `${p.x},${p.y},${p.z}` === plateId);
+
+                if (originalDataPoint) {
+                    plate.material.color.set(getColorForRssi(originalDataPoint.predicted_rssi));
+                }
+            } else {
+                hiddenPlates.add(plateId);
+                plate.material.color.set(0xff0000);
+            }
+            document.getElementById('hiddenPlatesCount').textContent = hiddenPlates.size;
+        }
+
+        function saveHiddenPlates() {
+            const hiddenPlatesArray = Array.from(hiddenPlates);
+            const blob = new Blob([JSON.stringify(hiddenPlatesArray, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'hidden_plates.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function handleHiddenFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const hiddenPlatesArray = JSON.parse(e.target.result);
+                    if (Array.isArray(hiddenPlatesArray)) {
+                        hiddenPlates = new Set(hiddenPlatesArray);
+                        document.getElementById('hiddenPlatesCount').textContent = hiddenPlates.size;
+                        updateVisualization(currentTimestampIndex);
+                    } else {
+                        throw new Error("Invalid format for hidden plates file.");
+                    }
+                } catch (error) {
+                    console.error("Error loading hidden plates file:", error);
+                    alert("Error: Could not load or parse the hidden plates file.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // --- START: Added Code ---
+        function saveCameraState() {
+            if (!controls || !camera) {
+                console.error("Camera or controls not initialized.");
+                return;
+            }
+
+            const cameraState = {
+                position: {
+                    x: camera.position.x,
+                    y: camera.position.y,
+                    z: camera.position.z
+                },
+                target: {
+                    x: controls.target.x,
+                    y: controls.target.y,
+                    z: controls.target.z
+                }
+            };
+
+            const blob = new Blob([JSON.stringify(cameraState, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'camera_view.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function handleCameraFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const cameraState = JSON.parse(e.target.result);
+
+                    if (cameraState.position && cameraState.target) {
+                        camera.position.set(cameraState.position.x, cameraState.position.y, cameraState.position.z);
+                        controls.target.set(cameraState.target.x, cameraState.target.y, cameraState.target.z);
+                        controls.update(); // Crucial to apply the changes
+                    } else {
+                        throw new Error("Invalid camera state file format.");
+                    }
+                } catch (error) {
+                    console.error("Error loading camera state file:", error);
+                    alert("Error: Could not load or parse the camera state file.");
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = ''; // Allows reloading the same file
+        }
+        // --- END: Added Code ---
+
+        // --- Helper and Three.js Functions ---
+        function getColorForRssi(rssi) {
+            const minRssi = -90;
+            const maxRssi = -30;
+            const normalized = (Math.max(minRssi, Math.min(maxRssi, rssi)) - minRssi) / (maxRssi - minRssi);
+            const color = new THREE.Color();
+            color.setHSL(normalized * 0.35, 1, 0.5);
+            return color;
+        }
+
+        function onWindowResize() {
+            const container = document.getElementById('canvas-container');
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderScene();
+        }
+
+        function renderScene() {
+            renderer.render(scene, camera);
+        }
+
+
+        // ----- データ表示の開始日時と終了日時の連動 -----
+        const startInput = document.getElementById('start_datetime');
+        const endInput = document.getElementById('end_datetime');
+
+        // 開始日時が変更された時の処理
+        startInput.addEventListener('input', () => {
+            // 開始日時の値を取得して終了日時に代入
+            endInput.value = startInput.value;
+
+            // 終了日時の最小値(min)を開始日時に合わせる（開始より前を選択不可にする）
+            endInput.min = startInput.value;
+        });
+
+        // ----- ダウンロードの開始日時と終了日時の連動 -----
+        const startDlInput = document.getElementById('start_dl_datetime');
+        const endDlInput = document.getElementById('end_dl_datetime');
+
+        // 開始日時が変更された時の処理
+        startDlInput.addEventListener('input', () => {
+            // 開始日時の値を取得して終了日時に代入
+            endDlInput.value = startDlInput.value;
+
+            // 終了日時の最小値(min)を開始日時に合わせる（開始より前を選択不可にする）
+            endDlInput.min = startDlInput.value;
+        });
+
+        // ----- Web -----
+        const WS_URL = 'ws://digitaltwin.org:8765/ws';
+        const HTTP_URL = 'http://digitaltwin.org:8766';
+
+        // 日付のフォーマット
+        function getFormattedDatetime(datetimeValue) {
+            const year = datetimeValue.getFullYear();
+            const month = (datetimeValue.getMonth() + 1).toString().padStart(2, '0');
+            const day = datetimeValue.getDate().toString().padStart(2, '0');
+            const hours = datetimeValue.getHours().toString().padStart(2, '0');
+            const minutes = datetimeValue.getMinutes().toString().padStart(2, '0');
+            const seconds = datetimeValue.getSeconds().toString().padStart(2, '0');
+            formattedDatetime = `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
+            return formattedDatetime;
+        }
+
+        // 描画の実行ボタンをクリックで最新または過去を呼び出し
+        function executeDisplayAction() {
+            // name属性が"period"のラジオボタン要素を全て取得する
+            const periods = document.getElementsByName('period');
+            let selectedValue;
+
+            // どのオプションが選択されているか（checked）を確認する
+            for (const period of periods) {
+                if (period.checked) {
+                    selectedValue = period.value;
+                    break; // 選択されたらループを抜ける
+                }
+            }
+
+            // 選択された値に基づいて処理を切り替える
+            if (selectedValue === 'latest') {
+                // 最新の描画へ
+                console.log("最新が選択されました。");
+                start_display(selectedValue);
+
+            } else if (selectedValue === 'past') {
+                // 過去の描画へ
+                console.log("過去が選択されました。");
+                start_display(selectedValue);
+            } else {
+                // どちらも選択されていない場合（通常は発生しない想定）
+                alert("エラー: オプションが選択されていません。");
+            }
+        }
+        // 描画処理の開始
+        function start_display(period) {
+            if (socket && socket.readyState === WebSocket.OPEN) {
+                alert("すでに接続されています。");
+                return;
+            }
+            socket = new WebSocket(WS_URL);
+            socket.onopen = (e) => {
+                socket_conn.textContent = 'ステータス: 接続済み';
+                socket_conn.style.backgroundColor = '#026907';
+                socket_conn.style.color = '#ffffff';
+
+                if (period == "latest") {
+                    sendMessage("start_display_latest", setStartTime, setEndTime);
+                } else if (period == "past") {
+                    // 開始日時の取得
+                    const start_datetimeInput = document.getElementById('start_datetime');
+                    if (start_datetimeInput.value === '') {
+                        formattedStartDatetime = '';
+                    } else {
+                        const start_datetimeValue = new Date(start_datetimeInput.value);
+                        formattedStartDatetime = getFormattedDatetime(start_datetimeValue);
+                    }
+                    // 終了時刻の取得
+                    const end_datetimeInput = document.getElementById('end_datetime');
+                    if (end_datetimeInput.value === '') {
+                        formattedEndDatetime = '';
+                    } else {
+                        const end_datetimeValue = new Date(end_datetimeInput.value);
+                        formattedEndDatetime = getFormattedDatetime(end_datetimeValue);
+                    }
+                    sendMessage("start_display_past", formattedStartDatetime, formattedEndDatetime);
+                } else {
+                    // どちらも選択されていない場合（通常は発生しない想定）
+                    alert("エラー: オプションが選択されていません。");
+                }
+            };
+
+            let display_ini = true;
+            socket.onmessage = (e) => {
+                try {
+                    fullPredictionData = JSON.parse(e.data);
+                    uniqueTimestamps = fullPredictionData.target_data.map(item => item.timestamp);
+
+                    if (uniqueTimestamps.length > 0) {
+                        // setupControls();
+                        updateVisualization(0);
+                        // 起動時のみ描画の初期化
+                        if (display_ini) {
+                            adjustCameraToFitContent();
+                            display_ini = false;
+                        }
+                    } else {
+                        throw new Error("No timestamps found in data.");
+                    }
+                } catch (error) {
+                    console.error("Error processing JSON file:", error);
+                    document.getElementById('jsonLoadingStatus').textContent = "Error: Invalid JSON format.";
+                }
+            };
+
+            socket.onclose = (e) => {
+                socket_conn.textContent = 'ステータス: 切断済み';
+                socket_conn.style.backgroundColor = '#f56565';
+                socket_conn.style.color = '#000000';
+            };
+
+            socket.onerror = (error) => {
+                alert('WebSocketエラーが発生しました: ' + error.message, 'error');
+            };
+        }
+        // 描画処理の停止
+        function stop_display() {
+            if (socket && socket.readyState === WebSocket.OPEN) {
+                sendMessage("stop_display", setStartTime, setEndTime);
+                socket.close();
+            } else {
+                alert("接続されていません!!");
+            }
+        }
+        // websocketでサーバーへ送信(最新/過去、開始日時、終了日時)
+        function sendMessage(action, start_time, end_time) {
+            if (socket && socket.readyState === WebSocket.OPEN) {
+                const message = {
+                    start_time: start_time,
+                    end_time: end_time,
+                    action: action
+                };
+                socket.send(JSON.stringify(message));
+            } else {
+                alert("送信できません。接続が閉じているか準備ができていません。", "error");
+            }
+        }
+
+        // HTTP
+        async function sendPostRequest(endpoint, description, data = {}) {
+            const url = HTTP_URL + endpoint;
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    if (endpoint == '/reception/start' && result['action'] == 'STARTED') {
+                        data_reception.textContent = "受信中";
+                        data_reception.style.backgroundColor = "#026907"
+                        data_reception.style.color = "#ffffff"
+                    }
+                    if (endpoint == '/reception/stop' && result['action'] == 'STOPPED') {
+                        data_reception.textContent = "停止中";
+                        data_reception.style.backgroundColor = "#f56565"
+                        data_reception.style.color = "#000000"
+                    }
+                } else {
+                    const error = await response.json();
+                    console.log(`Error (${description}): ${error.message}`);
+                }
+            } catch (error) {
+                console.log(`Network error (${description}): ${error.message}`);
+            }
+        }
+
+        // 受信開始
+        function startReception() {
+            console.log("Sending START command to データ受信...");
+            document.getElementById('latest').checked = true;
+            sendPostRequest('/reception/start', 'データ受信 Start');
+            start_display('latest');
+        }
+        // 受信停止
+        function stopReception() {
+            console.log("Sending STOP command to データ受信...");
+            sendPostRequest('/reception/stop', 'データ受信 Stop');
+            if (socket && socket.readyState === WebSocket.OPEN) {
+                stop_display();
+            }
+        }
+
+        // 補間開始時刻現在時刻設定
+        function setNowTime() {
+            now_datetime = new Date();
+            hokanStartTime = getFormattedDatetime(now_datetime);
+            document.getElementById('voxel_start_time').value = hokanStartTime;
+        }
+
+        // パラメータ設定
+        function setParameter() {
+            parameter_data = {
+                "計算手法": document.getElementById('calc_method').value,
+                "計測項目": document.getElementById('measurement').value,
+                "voxel_size": +document.getElementById('voxel_size').value,
+                "補間開始時刻": getFormattedDatetime(new Date(document.getElementById('voxel_start_time').value)),
+                "補間周期": +document.getElementById('voxel_cycle').value,
+                "補間エリアサイズx0": +document.getElementById('x0').value,
+                "補間エリアサイズy0": +document.getElementById('y0').value,
+                "補間エリアサイズx1": +document.getElementById('x1').value,
+                "補間エリアサイズy1": +document.getElementById('y1').value,
+                "length_scale_space": +document.getElementById('length_scale_space').value,
+                "length_scale_time": +document.getElementById('length_scale_time').value,
+                "sigma": +document.getElementById('sigma').value,
+                "alpha": +document.getElementById('alpha').value
+            }
+            sendPostRequest('/set_parameter', 'パラメータ設定', parameter_data);
+        }
+
+        // ダウンロード
+        async function downloadCsv() {
+            const url = HTTP_URL + '/download';
+            const categorySelect = document.getElementById('data_category');
+            const category = categorySelect.value;
+
+            // 開始日時の取得
+            const start_dl_datetimeInput = document.getElementById('start_dl_datetime');
+            if (start_dl_datetimeInput.value === '') {
+                formattedStartDLDatetime = '';
+            } else {
+                const start_dl_datetimeValue = new Date(start_dl_datetimeInput.value);
+                formattedStartDLDatetime = getFormattedDatetime(start_dl_datetimeValue);
+            }
+            // 終了時刻の取得
+            const end_dl_datetimeInput = document.getElementById('end_dl_datetime');
+            if (end_dl_datetimeInput.value === '') {
+                formattedEndDLDatetime = '';
+            } else {
+                const end_dl_datetimeValue = new Date(end_dl_datetimeInput.value);
+                formattedEndDLDatetime = getFormattedDatetime(end_dl_datetimeValue);
+            }
+            // データ種類選択の有無確認
+            if (!category) {
+                console.log('エラー: カテゴリを選択してください。');
+                return;
+            }
+            console.log('ステータス: ダウンロードを開始しています...');
+            // 送信する検索条件をjSONに編集
+            const postData = {
+                category: category,
+                start_dl_time: formattedStartDLDatetime,
+                end_dl_time: formattedEndDLDatetime
+            };
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(postData)
+                });
+
+                if (response.ok && response.headers.get('content-type').includes('text/csv')) {
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.style.display = 'none';
+                    a.href = url;
+                    const contentDisposition = response.headers.get('content-disposition');
+                    const filenameMatch = contentDisposition && contentDisposition.match(/filename="(.+?)"/);
+                    a.download = filenameMatch ? filenameMatch[1] : 'data.csv';
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    alert('ステータス: ダウンロードが完了しました。');
+                } else if (response.status === 404) {
+                    // サーバーからのJSON応答（データがない場合）を処理
+                    const result = await response.json();
+                    alert(`ステータス: ${result.message || '該当データがありません'}`);
+                } else {
+                    // その他のエラー処理
+                    const errorText = await response.text();
+                    alert(`ステータス: エラーが発生しました (${response.status}): ${errorText}`);
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                alert(`ステータス: ネットワークエラーまたはCORSエラーが発生しました。コンソールを確認してください。`);
+            }
+        }
+
+        // ブラウザ起動時のパラメータの設定
+        function set_startup_parameter() {
+            const API_URL = HTTP_URL + '/startup_parameter';
+
+            fetch(API_URL)
+                .then(response => {
+                    return response.text().then(text => {
+                        // 改めてJSONとしてパースを試みる
+                        try {
+                            return JSON.parse(text);
+                        } catch (e) {
+                            console.error('JSONパースエラー:', e);
+                            // エラーが発生した場合は、テキストを表示して処理を停止
+                            throw new Error('サーバーからJSON以外のレスポンスが返されました: ' + text);
+                        }
+                    });
+                })
+                .then(data => {
+                    document.getElementById('calc_method').value = data['計算手法'];
+                    document.getElementById('measurement').value = data['計測項目'];
+                    document.getElementById('voxel_size').value = data['voxel_size'];
+                    document.getElementById('voxel_start_time').value = data['補間開始時刻'];
+                    document.getElementById('voxel_cycle').value = data['補間周期'];
+                    document.getElementById('x0').value = data['補間エリアサイズx0'];
+                    document.getElementById('y0').value = data['補間エリアサイズy0'];
+                    document.getElementById('x1').value = data['補間エリアサイズx1'];
+                    document.getElementById('y1').value = data['補間エリアサイズy1'];
+                    document.getElementById('length_scale_space').value = data['length_scale_space'];
+                    document.getElementById('length_scale_time').value = data['length_scale_time'];
+                    document.getElementById('sigma').value = data['sigma'];
+                    document.getElementById('alpha').value = data['alpha'];
+                })
+                .catch(error => {
+                    console.error('Fetch操作の問題:', error);
+                });
+        }
+
+        // ブラウザがHTMLの読み込みとDOMツリーの構築を完了した直後に、
+        // パラメータの値を設定する
+        document.addEventListener('DOMContentLoaded', (event) => {
+            set_startup_parameter();
+        });
+
+        // 画面の初期化
+        window.onload = function () {
+            // const now = new Date();
+            // 年、月、日を取得し、時間を00:00:00に固定
+            // const year = now.getFullYear();
+            // const month = String(now.getMonth() + 1).padStart(2, '0');
+            // const day = String(now.getDate()).padStart(2, '0');
+            // datetime-localの形式（YYYY-MM-DDThh:mm:ss）に合わせる
+            // const todayStart = `${year}-${month}-${day}T00:00:00`;
+            // 初期値を設定
+            // document.getElementById('start_datetime').value = todayStart;
+            // document.getElementById('end_datetime').value = todayStart;
+            // document.getElementById('start_dl_datetime').value = todayStart;
+            // document.getElementById('end_dl_datetime').value = todayStart;
+            document.getElementById('data_category').value = 'raw_data';
+            document.getElementById('latest').checked = true;
+        }
+
+        // --- Start the application ---
+        init();
+    </script>
+</body>
+
+</html>

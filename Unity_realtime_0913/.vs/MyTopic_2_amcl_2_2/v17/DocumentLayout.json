@@ -1,0 +1,108 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\UnityProject\\MyTopic_2_amcl_2_2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{215101EB-B074-D2B6-9D0B-D6608B666FFB}|Assembly-CSharp.csproj|c:\\unityproject\\mytopic_2_amcl_2_2\\assets\\scripts\\laserscansubscriber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{215101EB-B074-D2B6-9D0B-D6608B666FFB}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\laserscansubscriber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{215101EB-B074-D2B6-9D0B-D6608B666FFB}|Assembly-CSharp.csproj|c:\\unityproject\\mytopic_2_amcl_2_2\\assets\\scripts\\colorpallete.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{215101EB-B074-D2B6-9D0B-D6608B666FFB}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\colorpallete.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{215101EB-B074-D2B6-9D0B-D6608B666FFB}|Assembly-CSharp.csproj|C:\\UnityProject\\MyTopic_2_amcl_2_2\\assets\\scripts\\datasubscriber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{215101EB-B074-D2B6-9D0B-D6608B666FFB}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\datasubscriber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{215101EB-B074-D2B6-9D0B-D6608B666FFB}|Assembly-CSharp.csproj|C:\\UnityProject\\MyTopic_2_amcl_2_2\\assets\\scripts\\createsphere.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{215101EB-B074-D2B6-9D0B-D6608B666FFB}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\createsphere.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{215101EB-B074-D2B6-9D0B-D6608B666FFB}|Assembly-CSharp.csproj|C:\\UnityProject\\MyTopic_2_amcl_2_2\\assets\\scripts\\mysubscriber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{215101EB-B074-D2B6-9D0B-D6608B666FFB}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\mysubscriber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 185,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "LaserScanSubscriber.cs",
+              "DocumentMoniker": "C:\\UnityProject\\MyTopic_2_amcl_2_2\\Assets\\Scripts\\LaserScanSubscriber.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\LaserScanSubscriber.cs",
+              "ToolTip": "C:\\UnityProject\\MyTopic_2_amcl_2_2\\Assets\\Scripts\\LaserScanSubscriber.cs",
+              "RelativeToolTip": "Assets\\Scripts\\LaserScanSubscriber.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAA1wDEAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-07T05:03:58.981Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MySubscriber.cs",
+              "DocumentMoniker": "C:\\UnityProject\\MyTopic_2_amcl_2_2\\Assets\\Scripts\\MySubscriber.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\MySubscriber.cs",
+              "ToolTip": "C:\\UnityProject\\MyTopic_2_amcl_2_2\\Assets\\Scripts\\MySubscriber.cs",
+              "RelativeToolTip": "Assets\\Scripts\\MySubscriber.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAQwAgAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-07T05:01:07.792Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CreateSphere.cs",
+              "DocumentMoniker": "C:\\UnityProject\\MyTopic_2_amcl_2_2\\Assets\\Scripts\\CreateSphere.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\CreateSphere.cs",
+              "ToolTip": "C:\\UnityProject\\MyTopic_2_amcl_2_2\\Assets\\Scripts\\CreateSphere.cs",
+              "RelativeToolTip": "Assets\\Scripts\\CreateSphere.cs",
+              "ViewState": "AgIAAJcAAAAAAAAAAAAcwJ0AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-19T02:10:12.688Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 215,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ColorPallete.cs",
+              "DocumentMoniker": "C:\\UnityProject\\MyTopic_2_amcl_2_2\\Assets\\Scripts\\ColorPallete.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\ColorPallete.cs",
+              "ToolTip": "C:\\UnityProject\\MyTopic_2_amcl_2_2\\Assets\\Scripts\\ColorPallete.cs",
+              "RelativeToolTip": "Assets\\Scripts\\ColorPallete.cs",
+              "ViewState": "AgIAAMoAAAAAAAAAAAAwwNIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-07T06:32:54.61Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DataSubscriber.cs",
+              "DocumentMoniker": "C:\\UnityProject\\MyTopic_2_amcl_2_2\\Assets\\Scripts\\DataSubscriber.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\DataSubscriber.cs",
+              "ToolTip": "C:\\UnityProject\\MyTopic_2_amcl_2_2\\Assets\\Scripts\\DataSubscriber.cs",
+              "RelativeToolTip": "Assets\\Scripts\\DataSubscriber.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-19T02:09:51.423Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

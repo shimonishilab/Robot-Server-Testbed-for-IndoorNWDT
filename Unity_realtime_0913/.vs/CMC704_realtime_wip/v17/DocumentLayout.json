@@ -1,0 +1,110 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\UnityProject\\CMC704_realtime_wip\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{7D9A40FB-D06E-5D95-6F48-0C2361966CB1}|Assembly-CSharp.csproj|c:\\unityproject\\cmc704_realtime_wip\\assets\\scripts\\histogramui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D9A40FB-D06E-5D95-6F48-0C2361966CB1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\histogramui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D9A40FB-D06E-5D95-6F48-0C2361966CB1}|Assembly-CSharp.csproj|c:\\unityproject\\cmc704_realtime_wip\\assets\\scripts\\dataholder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D9A40FB-D06E-5D95-6F48-0C2361966CB1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\dataholder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D9A40FB-D06E-5D95-6F48-0C2361966CB1}|Assembly-CSharp.csproj|c:\\unityproject\\cmc704_realtime_wip\\assets\\scripts\\datasubscriber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D9A40FB-D06E-5D95-6F48-0C2361966CB1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\datasubscriber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D9A40FB-D06E-5D95-6F48-0C2361966CB1}|Assembly-CSharp.csproj|c:\\unityproject\\cmc704_realtime_wip\\assets\\scripts\\datagridmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D9A40FB-D06E-5D95-6F48-0C2361966CB1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\datagridmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7D9A40FB-D06E-5D95-6F48-0C2361966CB1}|Assembly-CSharp.csproj|C:\\UnityProject\\CMC704_realtime_wip\\assets\\scripts\\colorpallete.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7D9A40FB-D06E-5D95-6F48-0C2361966CB1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\colorpallete.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 452,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "HistogramUI.cs",
+              "DocumentMoniker": "C:\\UnityProject\\CMC704_realtime_wip\\Assets\\Scripts\\HistogramUI.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\HistogramUI.cs",
+              "ToolTip": "C:\\UnityProject\\CMC704_realtime_wip\\Assets\\Scripts\\HistogramUI.cs",
+              "RelativeToolTip": "Assets\\Scripts\\HistogramUI.cs",
+              "ViewState": "AgIAADgAAAAAAAAAAAAAAFcAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T07:52:40.448Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DataSubscriber.cs",
+              "DocumentMoniker": "C:\\UnityProject\\CMC704_realtime_wip\\Assets\\Scripts\\DataSubscriber.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\DataSubscriber.cs",
+              "ToolTip": "C:\\UnityProject\\CMC704_realtime_wip\\Assets\\Scripts\\DataSubscriber.cs",
+              "RelativeToolTip": "Assets\\Scripts\\DataSubscriber.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T07:07:02.25Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 365,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ColorPallete.cs",
+              "DocumentMoniker": "C:\\UnityProject\\CMC704_realtime_wip\\Assets\\Scripts\\ColorPallete.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\ColorPallete.cs",
+              "ToolTip": "C:\\UnityProject\\CMC704_realtime_wip\\Assets\\Scripts\\ColorPallete.cs",
+              "RelativeToolTip": "Assets\\Scripts\\ColorPallete.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T07:18:50.415Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DataGridManager.cs",
+              "DocumentMoniker": "C:\\UnityProject\\CMC704_realtime_wip\\Assets\\Scripts\\DataGridManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\DataGridManager.cs",
+              "ToolTip": "C:\\UnityProject\\CMC704_realtime_wip\\Assets\\Scripts\\DataGridManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\DataGridManager.cs",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAuwF8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T03:46:45.595Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DataHolder.cs",
+              "DocumentMoniker": "C:\\UnityProject\\CMC704_realtime_wip\\Assets\\Scripts\\DataHolder.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\DataHolder.cs",
+              "ToolTip": "C:\\UnityProject\\CMC704_realtime_wip\\Assets\\Scripts\\DataHolder.cs",
+              "RelativeToolTip": "Assets\\Scripts\\DataHolder.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAowD0AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-12T05:28:21.037Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

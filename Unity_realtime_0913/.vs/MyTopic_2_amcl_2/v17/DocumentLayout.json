@@ -1,0 +1,174 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\UnityProject\\MyTopic_2_amcl_2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1AAF70C9-9BBF-F8DC-EC64-45F75862C555}|Assembly-CSharp.csproj|C:\\UnityProject\\MyTopic_2_amcl_2\\assets\\scripts\\spherewithdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1AAF70C9-9BBF-F8DC-EC64-45F75862C555}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\spherewithdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AAF70C9-9BBF-F8DC-EC64-45F75862C555}|Assembly-CSharp.csproj|C:\\UnityProject\\MyTopic_2_amcl_2\\assets\\scripts\\createsphere.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1AAF70C9-9BBF-F8DC-EC64-45F75862C555}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\createsphere.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AAF70C9-9BBF-F8DC-EC64-45F75862C555}|Assembly-CSharp.csproj|C:\\UnityProject\\MyTopic_2_amcl_2\\assets\\scripts\\visualizesettledsensor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1AAF70C9-9BBF-F8DC-EC64-45F75862C555}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\visualizesettledsensor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AAF70C9-9BBF-F8DC-EC64-45F75862C555}|Assembly-CSharp.csproj|C:\\UnityProject\\MyTopic_2_amcl_2\\assets\\scripts\\datasubscriber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1AAF70C9-9BBF-F8DC-EC64-45F75862C555}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\datasubscriber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AAF70C9-9BBF-F8DC-EC64-45F75862C555}|Assembly-CSharp.csproj|C:\\UnityProject\\MyTopic_2_amcl_2\\assets\\scripts\\mysubscriber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1AAF70C9-9BBF-F8DC-EC64-45F75862C555}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\mysubscriber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AAF70C9-9BBF-F8DC-EC64-45F75862C555}|Assembly-CSharp.csproj|C:\\UnityProject\\MyTopic_2_amcl_2\\assets\\scripts\\navipublisher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1AAF70C9-9BBF-F8DC-EC64-45F75862C555}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\navipublisher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AAF70C9-9BBF-F8DC-EC64-45F75862C555}|Assembly-CSharp.csproj|C:\\UnityProject\\MyTopic_2_amcl_2\\assets\\scripts\\colorpallete.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1AAF70C9-9BBF-F8DC-EC64-45F75862C555}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\colorpallete.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AAF70C9-9BBF-F8DC-EC64-45F75862C555}|Assembly-CSharp.csproj|C:\\UnityProject\\MyTopic_2_amcl_2\\assets\\scripts\\cubewithdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1AAF70C9-9BBF-F8DC-EC64-45F75862C555}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\cubewithdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AAF70C9-9BBF-F8DC-EC64-45F75862C555}|Assembly-CSharp.csproj|C:\\UnityProject\\MyTopic_2_amcl_2\\assets\\scripts\\csvconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1AAF70C9-9BBF-F8DC-EC64-45F75862C555}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\csvconverter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CsvConverter.cs",
+              "DocumentMoniker": "C:\\UnityProject\\MyTopic_2_amcl_2\\Assets\\Scripts\\CsvConverter.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\CsvConverter.cs",
+              "ToolTip": "C:\\UnityProject\\MyTopic_2_amcl_2\\Assets\\Scripts\\CsvConverter.cs",
+              "RelativeToolTip": "Assets\\Scripts\\CsvConverter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-11T08:06:12.729Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ColorPallete.cs",
+              "DocumentMoniker": "C:\\UnityProject\\MyTopic_2_amcl_2\\Assets\\Scripts\\ColorPallete.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\ColorPallete.cs",
+              "ToolTip": "C:\\UnityProject\\MyTopic_2_amcl_2\\Assets\\Scripts\\ColorPallete.cs",
+              "RelativeToolTip": "Assets\\Scripts\\ColorPallete.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAQwCQAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-13T01:00:53.907Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MySubscriber.cs",
+              "DocumentMoniker": "C:\\UnityProject\\MyTopic_2_amcl_2\\Assets\\Scripts\\MySubscriber.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\MySubscriber.cs",
+              "ToolTip": "C:\\UnityProject\\MyTopic_2_amcl_2\\Assets\\Scripts\\MySubscriber.cs",
+              "RelativeToolTip": "Assets\\Scripts\\MySubscriber.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAQwDoAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-12T01:47:49.517Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CubeWithData.cs",
+              "DocumentMoniker": "C:\\UnityProject\\MyTopic_2_amcl_2\\Assets\\Scripts\\CubeWithData.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\CubeWithData.cs",
+              "ToolTip": "C:\\UnityProject\\MyTopic_2_amcl_2\\Assets\\Scripts\\CubeWithData.cs",
+              "RelativeToolTip": "Assets\\Scripts\\CubeWithData.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAgwDgAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-11T08:35:15.181Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "SphereWithData.cs",
+              "DocumentMoniker": "C:\\UnityProject\\MyTopic_2_amcl_2\\Assets\\Scripts\\SphereWithData.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\SphereWithData.cs",
+              "ToolTip": "C:\\UnityProject\\MyTopic_2_amcl_2\\Assets\\Scripts\\SphereWithData.cs",
+              "RelativeToolTip": "Assets\\Scripts\\SphereWithData.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAAwBsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-11T05:25:12.157Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "VisualizeSettledSensor.cs",
+              "DocumentMoniker": "C:\\UnityProject\\MyTopic_2_amcl_2\\Assets\\Scripts\\VisualizeSettledSensor.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\VisualizeSettledSensor.cs",
+              "ToolTip": "C:\\UnityProject\\MyTopic_2_amcl_2\\Assets\\Scripts\\VisualizeSettledSensor.cs",
+              "RelativeToolTip": "Assets\\Scripts\\VisualizeSettledSensor.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAiwBkAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-11T04:15:52.095Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "NaviPublisher.cs",
+              "DocumentMoniker": "C:\\UnityProject\\MyTopic_2_amcl_2\\Assets\\Scripts\\NaviPublisher.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\NaviPublisher.cs",
+              "ToolTip": "C:\\UnityProject\\MyTopic_2_amcl_2\\Assets\\Scripts\\NaviPublisher.cs",
+              "RelativeToolTip": "Assets\\Scripts\\NaviPublisher.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-11T04:12:27.049Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CreateSphere.cs",
+              "DocumentMoniker": "C:\\UnityProject\\MyTopic_2_amcl_2\\Assets\\Scripts\\CreateSphere.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\CreateSphere.cs",
+              "ToolTip": "C:\\UnityProject\\MyTopic_2_amcl_2\\Assets\\Scripts\\CreateSphere.cs",
+              "RelativeToolTip": "Assets\\Scripts\\CreateSphere.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAAwGoAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-11T04:03:15.176Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DataSubscriber.cs",
+              "DocumentMoniker": "C:\\UnityProject\\MyTopic_2_amcl_2\\Assets\\Scripts\\DataSubscriber.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\DataSubscriber.cs",
+              "ToolTip": "C:\\UnityProject\\MyTopic_2_amcl_2\\Assets\\Scripts\\DataSubscriber.cs",
+              "RelativeToolTip": "Assets\\Scripts\\DataSubscriber.cs",
+              "ViewState": "AgIAAHkAAAAAAAAAAAAzwC8AAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-11T00:56:01.58Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

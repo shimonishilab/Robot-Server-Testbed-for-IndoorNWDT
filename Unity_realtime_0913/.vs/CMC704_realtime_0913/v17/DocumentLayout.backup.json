@@ -1,0 +1,100 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\UnityProject\\CMC704_realtime_0913\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{4653EB41-7DEF-8465-3EF9-75E0920D6A8F}|Assembly-CSharp.csproj|C:\\UnityProject\\CMC704_realtime_0913\\assets\\scripts\\griddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4653EB41-7DEF-8465-3EF9-75E0920D6A8F}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\griddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4653EB41-7DEF-8465-3EF9-75E0920D6A8F}|Assembly-CSharp.csproj|c:\\unityproject\\cmc704_realtime_0913\\assets\\scripts\\griddatamanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4653EB41-7DEF-8465-3EF9-75E0920D6A8F}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\griddatamanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4653EB41-7DEF-8465-3EF9-75E0920D6A8F}|Assembly-CSharp.csproj|C:\\UnityProject\\CMC704_realtime_0913\\assets\\scripts\\histogramui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4653EB41-7DEF-8465-3EF9-75E0920D6A8F}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\histogramui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4653EB41-7DEF-8465-3EF9-75E0920D6A8F}|Assembly-CSharp.csproj|c:\\unityproject\\cmc704_realtime_0913\\assets\\scripts\\histogrammanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4653EB41-7DEF-8465-3EF9-75E0920D6A8F}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\histogrammanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 229,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "GridData.cs",
+              "DocumentMoniker": "C:\\UnityProject\\CMC704_realtime_0913\\Assets\\Scripts\\GridData.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\GridData.cs",
+              "ToolTip": "C:\\UnityProject\\CMC704_realtime_0913\\Assets\\Scripts\\GridData.cs",
+              "RelativeToolTip": "Assets\\Scripts\\GridData.cs",
+              "ViewState": "AgIAAGYAAAAAAAAAAAAmwIAAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-13T01:23:40.075Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "HistogramUI.cs",
+              "DocumentMoniker": "C:\\UnityProject\\CMC704_realtime_0913\\Assets\\Scripts\\HistogramUI.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\HistogramUI.cs",
+              "ToolTip": "C:\\UnityProject\\CMC704_realtime_0913\\Assets\\Scripts\\HistogramUI.cs",
+              "RelativeToolTip": "Assets\\Scripts\\HistogramUI.cs",
+              "ViewState": "AgIAAGsAAAAAAAAAAAAawIUAAABYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-13T01:57:43.593Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 252,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "HistogramManager.cs",
+              "DocumentMoniker": "C:\\UnityProject\\CMC704_realtime_0913\\Assets\\Scripts\\HistogramManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\HistogramManager.cs",
+              "ToolTip": "C:\\UnityProject\\CMC704_realtime_0913\\Assets\\Scripts\\HistogramManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\HistogramManager.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAADwvx8AAABgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-13T05:50:28.834Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 219,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GridDataManager.cs",
+              "DocumentMoniker": "C:\\UnityProject\\CMC704_realtime_0913\\Assets\\Scripts\\GridDataManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\GridDataManager.cs",
+              "ToolTip": "C:\\UnityProject\\CMC704_realtime_0913\\Assets\\Scripts\\GridDataManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\GridDataManager.cs",
+              "ViewState": "AgIAAFYAAAAAAAAAAAAIwBMAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-13T00:56:07.785Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
