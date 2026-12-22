@@ -1,5 +1,5 @@
 
-
+![Measurement-Robot-Server-Testbed](Measurement-Robot-Server-Testbed.jpg)
 @inproceedings{2027AutonomousMeasurementRobot,
   title={Autonomous Measurement Robot-Server Testbed for an Indoor Network Digital Twinn},
   author={Techasarntikul, Nattaon and Ohsita, Yuichi and Shimonishi, Hideyuki},
